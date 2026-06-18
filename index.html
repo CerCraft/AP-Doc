@@ -1,0 +1,830 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraPage — Документация</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #0a0015;
+    --bg-2: #120826;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e0f5;
+    --text-dim: #8b7ba8;
+    --accent: #8b5cf6;
+    --accent-2: #ec4899;
+    --code-bg: rgba(0,0,0,0.4);
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+/* Шапка */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,0,21,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+.logo-mark {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 20px rgba(139,92,246,0.4);
+}
+.logo-text span { color: var(--text-dim); font-weight: 400; font-size: 13px; margin-left: 6px; }
+nav ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+}
+nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+nav a:hover { color: var(--text); background: var(--surface); }
+.version {
+    padding: 5px 10px;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    font-family: 'Consolas', monospace;
+}
+
+/* Hero */
+.hero {
+    padding: 80px 30px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(139,92,246,0.15), transparent 60%);
+    border-bottom: 1px solid var(--border);
+}
+.hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff, #a78bfa, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
+.hero .subtitle {
+    font-size: 20px;
+    color: var(--text-dim);
+    max-width: 620px;
+    margin: 0 auto 30px;
+}
+.badges {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.badge {
+    padding: 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.badge i { color: var(--accent); }
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(139,92,246,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(139,92,246,0.5); }
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: var(--accent); }
+
+/* Layout */
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 40px;
+    padding: 40px 30px;
+}
+
+/* Sidebar */
+aside {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    padding-right: 10px;
+}
+aside::-webkit-scrollbar { width: 4px; }
+aside::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+aside h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    margin: 20px 0 10px;
+    padding-left: 12px;
+}
+aside h3:first-child { margin-top: 0; }
+aside ul { list-style: none; }
+aside a {
+    display: block;
+    padding: 8px 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+}
+aside a:hover { color: var(--text); background: var(--surface); }
+aside a.active {
+    color: var(--accent);
+    background: rgba(139,92,246,0.08);
+    border-left-color: var(--accent);
+}
+
+/* Content */
+main { min-width: 0; }
+section {
+    margin-bottom: 60px;
+    scroll-margin-top: 90px;
+}
+section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+section h2 i {
+    color: var(--accent);
+    font-size: 26px;
+}
+section h3 {
+    font-size: 20px;
+    margin: 30px 0 14px;
+    color: var(--text);
+}
+section p { margin-bottom: 14px; color: var(--text); }
+section ul, section ol { margin: 0 0 16px 24px; }
+section li { margin-bottom: 6px; }
+
+/* Code */
+code {
+    background: var(--code-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    color: #c4b5fd;
+}
+pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    position: relative;
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+pre .copy {
+    position: absolute;
+    top: 10px; right: 10px;
+    padding: 4px 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-dim);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+pre .copy:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Таблицы */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+th {
+    background: rgba(139,92,246,0.08);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* Карточки фич */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+.feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+.feature:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(139,92,246,0.15);
+}
+.feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(236,72,153,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+.feature h4 { font-size: 16px; margin-bottom: 6px; }
+.feature p { font-size: 13px; color: var(--text-dim); margin: 0; }
+
+/* Alert / Note */
+.note {
+    background: rgba(59,130,246,0.08);
+    border-left: 3px solid #3b82f6;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+.note i { color: #3b82f6; margin-top: 3px; }
+.note p { margin: 0; font-size: 14px; }
+
+.warn {
+    background: rgba(245,158,11,0.08);
+    border-left: 3px solid #f59e0b;
+}
+.warn i { color: #f59e0b; }
+
+/* API endpoint */
+.endpoint {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 14px 0;
+}
+.endpoint-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.method {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Consolas', monospace;
+}
+.method.get { background: rgba(16,185,129,0.15); color: #10b981; }
+.method.post { background: rgba(59,130,246,0.15); color: #3b82f6; }
+.endpoint-path {
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 30px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-top: 60px;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* Mobile */
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 20px; }
+    aside { position: static; max-height: none; }
+    nav ul { display: none; }
+    .hero h1 { font-size: 36px; }
+    .hero .subtitle { font-size: 16px; }
+    section h2 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-mark"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <div class="logo-text">AuraPage<span>docs</span></div>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#intro">Обзор</a></li>
+            <li><a href="#quickstart">Старт</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#deploy">Деплой</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+    <div class="version">v1.0.0</div>
+</header>
+
+<section class="hero">
+    <h1>AuraPage Documentation</h1>
+    <p class="subtitle">Полное руководство по генератору атмосферных сайтов-визиток с видео-фоном, музыкой и деплоем на Firebase</p>
+    <div class="badges">
+        <span class="badge"><i class="fas fa-code-branch"></i> MIT License</span>
+        <span class="badge"><i class="fab fa-node-js"></i> Node.js 16+</span>
+        <span class="badge"><i class="fas fa-rocket"></i> Firebase Hosting</span>
+        <span class="badge"><i class="fas fa-bolt"></i> Zero-config</span>
+    </div>
+    <div class="hero-actions">
+        <a href="#quickstart" class="btn btn-primary"><i class="fas fa-play"></i> Быстрый старт</a>
+        <a href="https://github.com/CerCraft/AP" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+</section>
+
+<div class="layout">
+
+<aside>
+    <h3>Начало</h3>
+    <ul>
+        <li><a href="#intro" class="active">Введение</a></li>
+        <li><a href="#features">Возможности</a></li>
+        <li><a href="#requirements">Требования</a></li>
+        <li><a href="#quickstart">Быстрый старт</a></li>
+    </ul>
+    <h3>Использование</h3>
+    <ul>
+        <li><a href="#structure">Структура проекта</a></li>
+        <li><a href="#panel">Веб-панель</a></li>
+        <li><a href="#config">Конфигурация</a></li>
+        <li><a href="#icons">Иконки</a></li>
+    </ul>
+    <h3>Разработчикам</h3>
+    <ul>
+        <li><a href="#api">API</a></li>
+        <li><a href="#deploy">Деплой</a></li>
+        <li><a href="#customization">Кастомизация</a></li>
+    </ul>
+    <h3>Прочее</h3>
+    <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#license">Лицензия</a></li>
+    </ul>
+</aside>
+
+<main>
+
+<section id="intro">
+    <h2><i class="fas fa-circle-info"></i> Введение</h2>
+    <p><strong>AuraPage (AP)</strong> — локальный генератор персональных сайтов-визиток. Запускаешь один <code>.bat</code> файл — получаешь готовый сайт с веб-панелью для управления контентом.</p>
+    <p>Проект решает задачу быстрого создания стильной личной страницы без необходимости разбираться в вёрстке, хостинге и бэкенде. Всё настраивается через браузер, деплоится одной командой на бесплатный Firebase Hosting.</p>
+    <div class="note">
+        <i class="fas fa-lightbulb"></i>
+        <p><strong>Идея:</strong> один проект — один сайт. Данные хранятся в <code>data.json</code>, медиафайлы — в <code>public/assets/</code>. Никакой базы данных, всё статично и быстро.</p>
+    </div>
+</section>
+
+<section id="features">
+    <h2><i class="fas fa-star"></i> Возможности</h2>
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-circle-play"></i></div>
+            <h4>Прелоадер</h4>
+            <p>Стартовый экран с кнопкой "нажми чтобы войти". Разрешает автовоспроизведение музыки в браузере.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-film"></i></div>
+            <h4>Видео-фон</h4>
+            <p>Зацикленное видео на весь экран с затемняющим оверлеем для читаемости контента.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-music"></i></div>
+            <h4>Музыкальный плеер</h4>
+            <p>Несколько треков, название + исполнитель, громкость, перемотка, автопереход.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-user"></i></div>
+            <h4>Профиль</h4>
+            <p>Аватар (с авто-генерацией), имя, подзаголовок, био. Всё редактируется в панели.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-link"></i></div>
+            <h4>Ссылки</h4>
+            <p>20+ готовых иконок соцсетей + возможность добавить свои. Drag-and-drop загрузка.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-sliders"></i></div>
+            <h4>Веб-панель</h4>
+            <p>Все настройки через браузер. Автосохранение, превью, toast-уведомления.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+            <h4>Деплой в клик</h4>
+            <p>Бесплатный хостинг на Firebase. Одна команда — сайт в интернете.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-mobile-screen"></i></div>
+            <h4>Адаптив</h4>
+            <p>Корректно отображается на десктопе, планшете и смартфоне.</p>
+        </div>
+    </div>
+</section>
+
+<section id="requirements">
+    <h2><i class="fas fa-list-check"></i> Требования</h2>
+    <table>
+        <tr><th>Компонент</th><th>Версия</th><th>Зачем</th></tr>
+        <tr><td>Node.js</td><td>>= 16</td><td>Локальный сервер и API</td></tr>
+        <tr><td>npm</td><td>>= 8</td><td>Установка зависимостей</td></tr>
+        <tr><td>Windows 10/11</td><td>—</td><td>Для <code>.bat</code> скриптов</td></tr>
+        <tr><td>Git</td><td>любая</td><td>Клонирование репозитория (опционально)</td></tr>
+        <tr><td>Google-аккаунт</td><td>—</td><td>Для деплоя на Firebase</td></tr>
+    </table>
+    <div class="note">
+        <i class="fab fa-linux"></i>
+        <p><strong>Linux / macOS:</strong> используй команды напрямую — <code>node server.js</code> вместо <code>start.bat</code>, <code>npx firebase deploy</code> вместо <code>deploy.bat</code>.</p>
+    </div>
+</section>
+
+<section id="quickstart">
+    <h2><i class="fas fa-bolt"></i> Быстрый старт</h2>
+    <h3>1. Клонирование</h3>
+<pre><code>git clone https://github.com/yourname/aurapage.git
+cd aurapage</code><button class="copy">copy</button></pre>
+
+    <h3>2. Запуск</h3>
+<pre><code>start.bat</code><button class="copy">copy</button></pre>
+    <p>При первом запуске скрипт автоматически:</p>
+    <ul>
+        <li>установит зависимости (<code>express</code>, <code>multer</code>, <code>cors</code>)</li>
+        <li>создаст структуру папок <code>public/assets/...</code></li>
+        <li>сгенерирует <code>data.json</code> с примером данных</li>
+        <li>запустит сервер на <code>http://localhost:5000</code></li>
+    </ul>
+
+    <h3>3. Открыть</h3>
+    <table>
+        <tr><th>Адрес</th><th>Описание</th></tr>
+        <tr><td><code>http://localhost:5000</code></td><td>Сайт-визитка</td></tr>
+        <tr><td><code>http://localhost:5000/panel.html</code></td><td>Веб-панель управления</td></tr>
+    </table>
+</section>
+
+<section id="structure">
+    <h2><i class="fas fa-folder-tree"></i> Структура проекта</h2>
+<pre><code>aurapage/
+├── start.bat            # Запуск локального сервера
+├── setup.bat            # Установка зависимостей (авто)
+├── deploy.bat           # Деплой на Firebase
+├── server.js            # Express-сервер + API
+├── package.json         # Зависимости Node
+├── firebase.json        # Конфиг Firebase (авто)
+├── public/
+│   ├── index.html       # Главная страница
+│   ├── panel.html       # Веб-панель
+│   ├── style.css        # Стили сайта
+│   ├── script.js        # Логика сайта
+│   ├── panel.js         # Логика панели
+│   ├── data.json        # Данные профиля
+│   └── assets/
+│       ├── video/       # Видео-фон
+│       ├── music/       # Аудио-треки
+│       ├── avatar/      # Аватарки
+│       └── icons/       # Кастомные иконки
+└── docs/                # Документация</code><button class="copy">copy</button></pre>
+</section>
+
+<section id="panel">
+    <h2><i class="fas fa-sliders"></i> Веб-панель</h2>
+    <p>Панель доступна по адресу <code>/panel.html</code>. Позволяет настраивать весь сайт без правки кода.</p>
+    <h3>Разделы</h3>
+    <ul>
+        <li><strong>Профиль</strong> — имя, подзаголовок, био, аватар</li>
+        <li><strong>Видео</strong> — загрузка/удаление видео-фона</li>
+        <li><strong>Музыка</strong> — добавление треков с названием и исполнителем</li>
+        <li><strong>Ссылки</strong> — выбор иконки + название + URL</li>
+    </ul>
+    <div class="note">
+        <i class="fas fa-floppy-disk"></i>
+        <p>Все изменения сохраняются автоматически. Сайт обновляется каждые 3 секунды (поллинг <code>/api/data</code>).</p>
+    </div>
+    <h3>Авто-название ссылок</h3>
+    <p>При выборе иконки соцсети (например, Telegram) в поле "Название" автоматически подставляется "Telegram". Значение можно изменить вручную.</p>
+</section>
+
+<section id="config">
+    <h2><i class="fas fa-gear"></i> Конфигурация</h2>
+    <h3>Файл <code>data.json</code></h3>
+    <p>Все данные сайта хранятся в <code>public/data.json</code>. Структура:</p>
+<pre><code>{
+  "name": "Алекс",
+  "tagline": "@username",
+  "bio": "Описание или цитата",
+  "avatar": "/assets/avatar/123.jpg",
+  "video": "/assets/video/bg.mp4",
+  "tracks": [
+    {
+      "title": "Название трека",
+      "artist": "Исполнитель",
+      "url": "/assets/music/track.mp3"
+    }
+  ],
+  "links": [
+    {
+      "title": "Telegram",
+      "url": "https://t.me/username",
+      "icon": "fab fa-telegram"
+    }
+  ]
+}</code><button class="copy">copy</button></pre>
+    <table>
+        <tr><th>Поле</th><th>Тип</th><th>Описание</th></tr>
+        <tr><td><code>name</code></td><td>string</td><td>Имя / ник</td></tr>
+        <tr><td><code>tagline</code></td><td>string</td><td>Подзаголовок</td></tr>
+        <tr><td><code>bio</code></td><td>string</td><td>Описание / цитата</td></tr>
+        <tr><td><code>avatar</code></td><td>string</td><td>Путь к аватарке (пусто = авто-генерация)</td></tr>
+        <tr><td><code>video</code></td><td>string</td><td>Путь к видео (пусто = без видео)</td></tr>
+        <tr><td><code>tracks</code></td><td>array</td><td>Список треков</td></tr>
+        <tr><td><code>links</code></td><td>array</td><td>Список ссылок</td></tr>
+    </table>
+</section>
+
+<section id="icons">
+    <h2><i class="fas fa-icons"></i> Иконки</h2>
+    <p>Используется библиотека <strong>Font Awesome 6</strong>. Полный список — в <code>panel.js</code>, массив <code>ICONS</code>.</p>
+    <h3>Готовые иконки</h3>
+    <table>
+        <tr><th>Категория</th><th>Иконки</th></tr>
+        <tr><td>Мессенджеры</td><td>Telegram, Discord, WhatsApp, Snapchat</td></tr>
+        <tr><td>Соцсети</td><td>Instagram, TikTok, VK, X/Twitter, Reddit, Pinterest, LinkedIn</td></tr>
+        <tr><td>Видео / стримы</td><td>YouTube, Twitch</td></tr>
+        <tr><td>Музыка / игры</td><td>Spotify, Steam</td></tr>
+        <tr><td>Разное</td><td>GitHub, Email, Телефон, Сайт, Ссылка</td></tr>
+    </table>
+    <h3>Добавить свою иконку</h3>
+    <ol>
+        <li>Загрузи SVG или PNG в <code>public/assets/icons/</code></li>
+        <li>Добавь запись в массив <code>ICONS</code> в <code>panel.js</code></li>
+        <li>Используй класс <code>fas fa-custom</code> или подключи свой CSS</li>
+    </ol>
+</section>
+
+<section id="api">
+    <h2><i class="fas fa-code"></i> API</h2>
+    <p>Локальный сервер (<code>server.js</code>) предоставляет REST API для веб-панели.</p>
+
+    <div class="endpoint">
+        <div class="endpoint-head">
+            <span class="method get">GET</span>
+            <span class="endpoint-path">/api/data</span>
+        </div>
+        <p>Получить текущие данные профиля.</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-head">
+            <span class="method post">POST</span>
+            <span class="endpoint-path">/api/data</span>
+        </div>
+        <p>Сохранить данные профиля. Тело запроса — JSON (см. раздел "Конфигурация").</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-head">
+            <span class="method post">POST</span>
+            <span class="endpoint-path">/api/upload</span>
+        </div>
+        <p>Загрузить файл (видео, аудио, изображение). <code>multipart/form-data</code>, поле <code>file</code>.</p>
+        <p><strong>Ответ:</strong></p>
+<pre><code>{
+  "url": "/assets/music/1234-abc.mp3",
+  "name": "track.mp3",
+  "type": "music"
+}</code></pre>
+    </div>
+
+    <div class="endpoint">
+        <div class="endpoint-head">
+            <span class="method post">POST</span>
+            <span class="endpoint-path">/api/delete</span>
+        </div>
+        <p>Удалить файл по пути.</p>
+        <p><strong>Тело:</strong> <code>{ "path": "/assets/music/1234-abc.mp3" }</code></p>
+    </div>
+</section>
+
+<section id="deploy">
+    <h2><i class="fas fa-rocket"></i> Деплой</h2>
+    <h3>Первый раз</h3>
+<pre><code>deploy.bat</code><button class="copy">copy</button></pre>
+    <p>При первом запуске откроется интерактивная настройка Firebase:</p>
+    <ol>
+        <li><strong>Choose an option:</strong> Hosting</li>
+        <li><strong>Public directory:</strong> <code>public</code></li>
+        <li><strong>Single-page app:</strong> No</li>
+        <li><strong>Set up automatic builds:</strong> No</li>
+        <li>Залогинься в Google-аккаунт (откроется браузер)</li>
+        <li>Выбери или созда проект Firebase</li>
+    </ol>
+
+    <h3>Повторный деплой</h3>
+    <p>Просто запусти <code>deploy.bat</code> — изменения зальются за 10-30 секунд.</p>
+    <p>После деплоя получишь ссылку вида <code>https://your-project.web.app</code>.</p>
+
+    <h3>Кэширование</h3>
+    <p><code>firebase.json</code> настроен так, что <code>data.json</code> не кэшируется — изменения в панели видны сразу. Для остальных файлов используется <code>must-revalidate</code>.</p>
+    <div class="warn note">
+        <i class="fas fa-triangle-exclamation"></i>
+        <p>Если изменения не видны — обнови страницу с <code>Ctrl+F5</code> или почисти кэш браузера.</p>
+    </div>
+</section>
+
+<section id="customization">
+    <h2><i class="fas fa-palette"></i> Кастомизация</h2>
+    <h3>Изменить цветовую схему</h3>
+    <p>Основные цвета заданы в CSS-переменных в <code>style.css</code>:</p>
+<pre><code>:root {
+    --accent: #8b5cf6;   /* Основной фиолетовый */
+    --accent-2: #ec4899; /* Розовый для градиентов */
+}</code><button class="copy">copy</button></pre>
+
+    <h3>Изменить шрифт</h3>
+    <p>В <code>style.css</code> найди <code>font-family</code> и замени на свой (например, Google Fonts).</p>
+
+    <h3>Добавить анимации</h3>
+    <p>Все анимации — в <code>style.css</code> через <code>@keyframes</code>. Пример — анимация аватара (<code>rotate</code>) и появления карточки (<code>fadeUp</code>).</p>
+</section>
+
+<section id="faq">
+    <h2><i class="fas fa-circle-question"></i> FAQ</h2>
+
+    <h3>Изменения в панели не видны на сайте после деплоя</h3>
+    <p>Обнови страницу с <code>Ctrl+F5</code>. Если не помогло — проверь что <code>firebase.json</code> содержит заголовки <code>Cache-Control: no-cache</code> для <code>data.json</code>.</p>
+
+    <h3>Музыка не стартует автоматически</h3>
+    <p>Браузеры блокируют автоплей со звуком. Поэтому в AP есть прелоадер — клик по нему разрешает воспроизведение.</p>
+
+    <h3>Можно ли использовать без Node.js?</h3>
+    <p>Для локальной разработки — нет (нужен сервер для загрузки файлов). Для просмотра готового сайта — да, просто открой <code>public/index.html</code> (но панель работать не будет).</p>
+
+    <h3>Как добавить свою иконку?</h3>
+    <p>Загрузи SVG/PNG в <code>public/assets/icons/</code> и добавь запись в массив <code>ICONS</code> в <code>panel.js</code>.</p>
+
+    <h3>Бесплатный лимит Firebase Hosting</h3>
+    <p>10 GB хранилища, 360 MB/день трафика, 10 GB/месяц исходящего трафика. Для личных сайтов более чем достаточно.</p>
+
+    <h3>Как сменить порт сервера?</h3>
+    <p>В <code>server.js</code> найди <code>const PORT = 5000</code> и замени на нужный.</p>
+</section>
+
+<section id="roadmap">
+    <h2><i class="fas fa-road"></i> Roadmap</h2>
+    <ul>
+        <li>Темы оформления (светлая, неон, минимализм)</li>
+        <li>Счётчик просмотров</li>
+        <li>Форма обратной связи</li>
+        <li>Экспорт / импорт настроек</li>
+        <li>Кастомные шрифты</li>
+        <li>Поддержка нескольких языков</li>
+        <li>Деплой на Netlify / Vercel из коробки</li>
+    </ul>
+</section>
+
+<section id="license">
+    <h2><i class="fas fa-scale-balanced"></i> Лицензия</h2>
+    <p>MIT License. Свободно используй, изменяй, распространяй.</p>
+    <p>Исходный код: <a href="https://github.com/CerCraft/AP" style="color:var(--accent);">github.com/CerCraft/AP</a></p>
+</section>
+
+</main>
+</div>
+
+<footer>
+    <p><strong>AuraPage</strong> (AP) v1.0.0 — сделано с заботой об атмосфере</p>
+    <p style="margin-top:8px;"><a href="https://github.com/yourname/aurapage">GitHub</a> · <a href="#intro">Наверх</a></p>
+</footer>
+
+<script>
+// Подсветка активного пункта в sidebar
+const links = document.querySelectorAll('aside a');
+const sections = document.querySelectorAll('main section');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    links.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+});
+
+// Копирование кода
+document.querySelectorAll('.copy').forEach(btn => {
+    btn.onclick = () => {
+        const code = btn.parentElement.querySelector('code').innerText;
+        navigator.clipboard.writeText(code);
+        btn.innerText = 'copied!';
+        setTimeout(() => btn.innerText = 'copy', 1500);
+    };
+});
+</script>
+
+</body>
+</html>
